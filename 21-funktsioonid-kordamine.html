@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>21-funktsioonide kordamine</title>
+</head>
+<body>
+    <h1>Funktsioonide kordamine</h1>
+    <form name="minuvorm">
+        <h3>Sisesta andmed</h3>
+        <label>Nimi</label>
+        <input type="text" name="nimi" value="">
+        <br>
+        <br>
+        <label>Vanus</label>
+        <input type="text" name="vanus" value="" placeholder="täisaastates">
+        <br>
+        <br>
+
+        <input type="button" name="nupp" value="Sisesta" onclick="arvuta(this.form)">
+    </form>
+    <!--Tulemuste väljastamine-->
+    <p id="tervitus"></p>
+    <p id="eagrupp"></p>
+    <p id="aastad"></p>
+
+    <script>
+        /*1.Tervita kasutajat nimeliselt
+        Koosta funktsioonid:
+        2.Väljasta kasutaja eagrupp (noor ja roheline, keskealine, elukogenud)
+        noor<=30, elukogenud >60
+        3.Mitu aastat on jäänud veel 100.sünnipäevani*/
+
+        function vanusegrupp(age){
+            let eagrupp="" ; //lokaalne muutuja;
+            console.log(age);
+            switch(true){
+                case age <=30:
+                    eagrupp = "noor"; break;
+                case age <=60:
+                    eagrupp="keskealine"; break;
+                default:
+                    eagrupp="elukogenud";
+            }
+            return eagrupp;
+        }
+
+        function aastaid100ni(age){
+            let sajani = 100;
+            sajani=100-age;
+            return sajani;
+        }
+
+        function arvuta(form){
+            let nimi=form.nimi.value;
+            let vanus=Math.floor(form.vanus.value);
+
+            document.getElementById("tervitus").innerHTML = "Tere, " + nimi + "! Sa oled " + vanus + "-aastane.";
+            document.getElementById("eagrupp").innerHTML = "Oled " + vanusegrupp(vanus) + ".";
+            document.getElementById("aastad").innerHTML = "100. sünnipäevani on jäänud " + aastaid100ni(vanus) + " aastat.";
+
+        }
+
+    </script>
+    
+</body>
+</html>
